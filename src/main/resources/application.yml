@@ -1,39 +1,57 @@
 server:
-  port: 8080
+  port: 8081
 
 spring:
   application:
     name: dcloud-aipan
 
-  # ?????
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://39.108.115.28:3306/dcloud-aipan?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://120.26.82.170:3306/dcloud_aipan?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
     username: root
-    password: xdclass.net168
-  #redis??
+    password: Woshitiancai
+
   data:
     redis:
-      host: 39.108.115.28
+      host: 120.26.82.170
       port: 6379
-      password: abc123456
+      password: Woshitiancai
 
-# mybatis-plus??
+# mybatis-plus
 mybatis-plus:
   global-config:
-    #??????
     db-config:
-      logic-delete-field: del # ????????????
-      logic-delete-value: 1 # ?????????? 1?
-      logic-not-delete-value: 0 # ?????????? 0?
+      logic-delete-field: del
+      logic-delete-value: 1
+      logic-not-delete-value: 0
   configuration:
-    # ??????
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
-    map-underscore-to-camel-case: true # ????????
+    map-underscore-to-camel-case: true
 
-# minio??
+# minio 配置
 minio:
-  endpoint: http://39.108.115.28:9000
-  access-key: minio_root
-  access-secret: minio_123456
+  endpoint: http://120.26.82.170:9000
+  access-key: root
+  access-secret: Woshitiancai
   bucket-name: ai-pan
+  avatar-bucket-name: avatar
+
+# 百炼的key
+ai:
+  key: sk-f9c31fb4b5f7433680e06bbb009dbe59
+
+# 模型服务配置
+stream:
+  base-url: http://localhost:8000
+  chat-stream-path: /api/chat/stream
+  timeout:
+    connect: 30s
+    response: 5m
+    read: 5m
+    write: 5m
+  pool:
+    max-connections: 100
+    max-idle-time: 5m
+    max-life-time: 10m
+    pending-acquire-timeout: 30s
+    evict-in-background: 120s

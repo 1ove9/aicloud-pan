@@ -1,7 +1,5 @@
 package net.xdclass.controller;
 
-import io.minio.MinioClient;
-import io.minio.PutObjectArgs;
 import jakarta.validation.constraints.Min;
 import net.xdclass.config.MinioConfig;
 import net.xdclass.util.CommonUtil;
@@ -15,14 +13,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.InputStream;
 
-/**
- * 小滴课堂,愿景：让技术不再难学
- *
- * @Description
- * @Author 二当家小D
- * @Remark 有问题直接联系我，源码-笔记-技术交流群,官网 https://xdclass.net
- * @Version 1.0
- **/
+
 @RestController
 @RequestMapping("/api/test/v1")
 public class TestController {
@@ -31,8 +22,8 @@ public class TestController {
     @Autowired
     private MinioConfig minioConfig;
 
-    @Autowired
-    private MinioClient minioClient;
+//    @Autowired
+//    private MinioClient minioClient;
 
     @PostMapping("upload")
     public JsonData testUpload(@RequestParam("file") MultipartFile file){
@@ -43,10 +34,10 @@ public class TestController {
         try {
             InputStream inputStream = file.getInputStream();
 
-            minioClient.putObject(PutObjectArgs.builder().bucket(minioConfig.getBucketName())
-                    .object(filename)
-                    .stream(inputStream, inputStream.available(), -1)
-                    .build());
+//            minioClient.putObject(PutObjectArgs.builder().bucket(minioConfig.getBucketName())
+//                    .object(filename)
+//                    .stream(inputStream, inputStream.available(), -1)
+//                    .build());
 
         } catch (Exception e) {
             e.printStackTrace();

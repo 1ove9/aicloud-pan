@@ -17,6 +17,7 @@ public enum BizCodeEnum {
     FILE_NOT_EXISTS(220404, "文件不存在"),
     FILE_RENAME_REPEAT(220405,"文件名重复"),
     FILE_DEL_BATCH_ILLEGAL(220406,"文件删除参数错误"),
+    FILE_RECYCLE_ILLEGAL(280406,"回收站操作参数错误"),
     FILE_TYPE_ERROR( 220407, "文件类型错误"),
     FILE_CHUNK_TASK_NOT_EXISTS( 230408, "分片任务不存在"),
     FILE_CHUNK_NOT_ENOUGH( 230409, "分片数量不匹配，合并不够"),
@@ -25,9 +26,10 @@ public enum BizCodeEnum {
     SHARE_CANCEL_ILLEGAL( 260403, "取消分享失败,参数不合法"),
     SHARE_CODE_ILLEGAL( 260404, "分享码不合法"),
     SHARE_NOT_EXIST( 260405, "分享不存在"),
-    SHARE_CANCEL( 260406, "分享已取消"),
+    SHARE_CANCELED( 260406, "分享已取消"),
     SHARE_EXPIRED( 260407, "分享已过期"),
-    SHARE_FILE_ILLEGAL( 260408, "分享的文件不合规");
+    SHARE_FILE_ILLEGAL( 260408, "分享的文件不合规"),
+    FILE_BATCH_UPDATE_ERROR(270101,"文件批量操作错误" );
 
     @Getter
     private String message;
